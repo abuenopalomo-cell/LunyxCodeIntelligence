@@ -72,7 +72,7 @@ jobs:
 
       - name: Send prompt with Lunyx engineering profile
         env:
-          LUNYX_PROMPT: \${{ inputs.prompt }}
+          LUNYX_PROMPT: ${{ inputs.prompt }}
         run: |
           python - <<'PY'
           import json
