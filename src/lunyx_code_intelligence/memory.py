@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -21,7 +22,7 @@ class MemoryStore:
         return connection
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS messages (
@@ -36,7 +37,7 @@ class MemoryStore:
     def add(self, role: str, content: str) -> None:
         if role not in {"system", "user", "assistant"}:
             raise ValueError(f"Unsupported message role: {role}")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 "INSERT INTO messages(role, content, created_at) VALUES (?, ?, ?)",
                 (role, content, datetime.now(UTC).isoformat()),
@@ -45,7 +46,7 @@ class MemoryStore:
     def recent(self, limit: int = 10) -> list[ChatMessage]:
         if limit < 0:
             raise ValueError("limit cannot be negative")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute(
                 "SELECT role, content FROM messages ORDER BY id DESC LIMIT ?", (limit,)
             ).fetchall()
@@ -58,7 +59,7 @@ class MemoryStore:
             return []
         clauses = " OR ".join("content LIKE ?" for _ in terms)
         params = [f"%{term}%" for term in terms] + [limit]
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute(
                 f"SELECT role, content FROM messages WHERE {clauses} "
                 "ORDER BY id DESC LIMIT ?",
