@@ -47,6 +47,25 @@ lunyx-code doctor
 
 To use a different config file, set `LUNYX_CONFIG` to its path.
 
+## Experimental Qwen CPU worker (manual)
+
+The repository includes an opt-in GitHub Actions workflow at
+`.github/workflows/qwen-worker.yml`. It builds the CPU-only llama.cpp server on a
+temporary Ubuntu runner, downloads the Q4_K_M quantization of
+`ggml-org/Qwen3-1.7B-GGUF`, runs one prompt, and uploads the response as an artifact
+named `lunyx-qwen-result` (1-day retention).
+
+To try it, open the repository's **Actions** tab, select **Qwen CPU Worker**, choose
+**Run workflow**, and enter a short test prompt. When the run finishes, open its
+artifacts and download `lunyx-qwen-result`.
+
+**Privacy:** this is a public repository. Treat workflow inputs, run metadata, logs
+and artifacts as public. Send only non-sensitive test prompts; never include private
+source code, credentials, personal data or confidential project information.
+The workflow is manually dispatched and is not a permanent API server. The Lunyx
+CLI does not yet dispatch jobs or retrieve artifacts automatically; that integration
+is a later step.
+
 ## Safety model
 
 - Never commit API keys, access tokens, passwords or private project data.
