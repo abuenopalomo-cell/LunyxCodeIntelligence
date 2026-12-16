@@ -70,7 +70,7 @@ def main() -> None:
         print(f"Provider URL: {config.provider.base_url}")
         print(f"Model: {config.provider.model}")
         print(f"Memory DB: {Path(config.memory.database_path).expanduser()}")
-        print("API key: not configured or required by this minimal client")
+        print("Authentication: not supported by this minimal local-first client")
         return
 
     if args.command == "history":
