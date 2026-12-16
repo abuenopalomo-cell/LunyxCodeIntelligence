@@ -22,7 +22,10 @@ class CheckResult:
     output: str
 
 
-def run_quality_checks(project_dir: Path, checks: tuple[str, ...] = ("ruff", "pytest")) -> list[CheckResult]:
+def run_quality_checks(
+    project_dir: Path,
+    checks: tuple[str, ...] = ("ruff", "pytest"),
+) -> list[CheckResult]:
     """Run selected allowlisted tools in project_dir without invoking a shell."""
     root = project_dir.expanduser().resolve()
     if not root.is_dir():
