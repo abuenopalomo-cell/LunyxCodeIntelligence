@@ -41,7 +41,8 @@ class OpenAICompatibleProvider:
         try:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
-            raise ProviderError("Provider response did not contain choices[0].message.content") from exc
+            message = "Provider response did not contain choices[0].message.content"
+            raise ProviderError(message) from exc
         if not isinstance(content, str) or not content.strip():
             raise ProviderError("Provider returned an empty assistant response")
         return ModelReply(content=content, model=str(data.get("model", self.model)))
