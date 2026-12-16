@@ -13,7 +13,10 @@ authors = [{ name = "LunyxCodeIntelligence contributors" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+# Python-only test dependencies; safe to install on Android/Termux.
+dev = ["pytest>=8.0"]
+# Ruff uses native binaries and is intended for supported desktop/CI platforms.
+lint = ["ruff>=0.6"]
 
 [project.scripts]
 lunyx-code = "lunyx_code_intelligence.cli:main"
