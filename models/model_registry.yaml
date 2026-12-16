@@ -1,0 +1,24 @@
+schema_version: 1
+models:
+  local_qwen_small:
+    display_name: Qwen3 small local
+    provider: openai_compatible
+    default_model_id: Qwen3-1.7B
+    intended_use: lightweight tasks and private local coding assistance
+    resource_profile: low
+    enabled_by_default: true
+  remote_qwen:
+    display_name: Qwen remote worker (planned)
+    provider: github_actions_worker
+    default_model_id: Qwen3-4B
+    intended_use: delegated CPU inference in temporary CI jobs
+    resource_profile: medium
+    enabled_by_default: false
+    status: planned
+  advanced_cloud:
+    display_name: Advanced cloud model (planned)
+    provider: external_api
+    intended_use: difficult reasoning and independent review
+    resource_profile: external
+    enabled_by_default: false
+    status: planned
