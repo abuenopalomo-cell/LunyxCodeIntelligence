@@ -42,7 +42,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     check = sub.add_parser("check", help="run fixed, allowlisted quality tools")
     check.add_argument("--project", default=".", help="project directory")
-    check.add_argument("--tools", nargs="+", choices=("ruff", "mypy", "pytest"), default=["ruff", "pytest"])
+    check.add_argument(
+        "--tools",
+        nargs="+",
+        choices=("ruff", "mypy", "pytest"),
+        default=["ruff", "pytest"],
+    )
     return parser
 
 
@@ -83,7 +88,12 @@ def main() -> None:
             print(f"Check failed: {exc}", file=sys.stderr)
             raise SystemExit(2) from exc
         for result in results:
-            status = "SKIP" if not result.available else ("PASS" if result.returncode == 0 else "FAIL")
+            if not result.available:
+                status = "SKIP"
+            elif result.returncode == 0:
+                status = "PASS"
+            else:
+                status = "FAIL"
             print(f"{status} {result.name}")
             if result.output:
                 print(result.output)
