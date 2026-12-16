@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lunyx-code-intelligence"
-version = "0.1.0"
-description = "Hybrid coding-assistant foundation with SQLite memory and safe validation"
+version = "0.3.0"
+description = "Hybrid coding assistant with engineering prompt, SQLite memory and safe validation"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
